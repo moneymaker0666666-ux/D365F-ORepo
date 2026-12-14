@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emporis Payroll</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8ff;--sf:#f2f3ff;--sf2:#e2e7ff;--card:#fff;--pr:#2a14b4;--bl:#0051d5;--tx:#131b2e;--mu:#464554;--rd:#ba1a1a;--rb:#ffdad6;--bd:rgba(226,231,255,.7);--g:linear-gradient(135deg,#2a14b4,#0051d5);--sh:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1220;--sf:#1a1f35;--sf2:#2a3152;--card:#171b2e;--pr:#9aa7ff;--bl:#6ea0ff;--tx:#e8eaf6;--mu:#a3a9c4;--rd:#ff8a80;--rb:#4a1f22;--bd:#2a3152;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1220;--sf:#1a1f35;--sf2:#2a3152;--card:#171b2e;--pr:#9aa7ff;--bl:#6ea0ff;--tx:#e8eaf6;--mu:#a3a9c4;--rd:#ff8a80;--rb:#4a1f22;--bd:#2a3152;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.5 Inter,system-ui,sans-serif}
+.pj{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+aside{position:fixed;left:0;top:0;bottom:0;width:288px;background:var(--card);border-right:1px solid var(--bd);display:flex;flex-direction:column;justify-content:space-between;z-index:20;padding-top:env(safe-area-inset-top,0px);transition:transform .2s}
+.lg{height:80px;display:flex;align-items:center;gap:12px;padding:0 24px;border-bottom:1px solid var(--bd)}
+.lg i{width:40px;height:40px;border-radius:12px;background:var(--g);color:#fff;display:grid;place-items:center}
+.lg b{font:600 19px "Plus Jakarta Sans";color:var(--pr);display:block;line-height:1.2}.lg small{font:700 10px "Plus Jakarta Sans";letter-spacing:.5px;color:var(--mu)}
+nav{padding:16px 12px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+nav button,.nb{display:flex;align-items:center;gap:12px;padding:9px 12px;border:0;border-radius:8px;background:none;color:var(--mu);font:600 14px "Plus Jakarta Sans";cursor:pointer;text-align:left;transition:.15s}
+nav button:hover{background:var(--sf)}nav button.on{background:#4338ca;color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+nav .sub{padding-left:28px;font:400 13px Inter}.mh{font:700 11px "Plus Jakarta Sans";letter-spacing:.9px;color:var(--mu);padding:12px 12px 2px}
+.cyc{margin:16px;padding:13px;border-radius:12px;background:var(--sf);border:1px solid var(--bd)}
+.cyc div{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+header{position:fixed;left:288px;right:0;top:0;min-height:80px;padding:env(safe-area-inset-top,0px) 24px 0;display:flex;align-items:center;gap:14px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(24px);border-bottom:1px solid var(--bd);z-index:10}
+header .q{flex:1;max-width:420px;position:relative}header .q input{width:100%;padding:9px 12px 9px 36px}header .q svg{position:absolute;left:12px;top:10px;color:#9ca3af}
+.chip{display:flex;align-items:center;gap:6px;background:var(--sf);border:1px solid var(--sf2);border-radius:9999px;padding:5px 12px;font:600 12px "Plus Jakarta Sans";color:var(--mu)}
+header select{border:0;background:transparent;font:600 13px "Plus Jakarta Sans";color:var(--tx)}
+.av{width:36px;height:36px;border-radius:9999px;background:var(--g);color:#fff;display:grid;place-items:center;font:700 13px "Plus Jakarta Sans";box-shadow:0 0 0 2px rgba(42,20,180,.2)}
+.sp{flex:1}.ib{border:0;background:none;color:var(--mu);cursor:pointer;padding:6px;border-radius:8px}
+#bg{display:none}
+main{margin-left:288px;padding:104px 24px 48px;min-height:100vh}
+input,select{font:inherit;color:var(--tx);border:1px solid var(--sf2);border-radius:8px;background:var(--bg);padding:8px 10px}
+button.b{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:0;border-radius:8px;background:var(--card);color:var(--tx);font:600 13px "Plus Jakarta Sans";cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.08);transition:.15s}
+button.b:hover{transform:translateY(-1px)}button.b.p{background:var(--g);color:#fff;box-shadow:0 4px 6px -1px rgba(0,0,0,.15)}button.b.s{background:var(--sf)}
+.bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px;max-width:1024px}
+.bar>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pnl{background:var(--card);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);animation:up .4s both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:16px}
+.kp .pnl{margin:0;transition:.2s}.kp .pnl:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.kp small{font:700 11px "Plus Jakarta Sans";letter-spacing:.8px;color:var(--mu)}.kp b{display:block;font:800 26px "Plus Jakarta Sans";margin-top:4px}
+.sb{display:flex;height:14px;border-radius:9px;overflow:hidden;margin:10px 0}.lgd{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mu)}.lgd i{display:inline-block;width:9px;height:9px;border-radius:9px;margin-right:5px}
+.dz{border:2px dashed var(--sf2);border-radius:16px;padding:40px;text-align:center;background:var(--sf);transition:.2s}.dz.h{border-color:var(--bl);background:var(--sf2)}
+.ok{color:#188038;font-weight:600}.er{color:var(--rd);font-weight:600}.mu{color:var(--mu)}
+.sc{overflow-x:auto;max-width:100%}
+table.tb{border-collapse:collapse;font-size:12.5px;width:max-content;min-width:100%}
+.tb th,.tb td{border:1px solid var(--sf2);padding:5px 8px;text-align:right;white-space:nowrap}.tb th{background:var(--sf);position:sticky;top:0}
+.tb td:nth-child(-n+3),.tb th:nth-child(-n+3){text-align:left}.tb tr.er2 td{background:var(--sf);font-weight:600}
+.tb input{width:100px;border:0;background:transparent;padding:2px;text-align:right}.tb input:not(.n){text-align:left;width:140px}
+.x{border:0;background:none;color:var(--rd);cursor:pointer}
+.led{max-width:1024px;background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:48px;display:flex;flex-direction:column;gap:24px;position:relative;overflow:hidden;animation:up .4s both}
+.led>*{position:relative}
+.wm{position:absolute!important;inset:0;display:grid;place-items:center;opacity:.04;color:var(--pr);pointer-events:none}
+.hs{background:color-mix(in srgb,var(--sf) 60%,transparent);border-radius:12px;padding:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hs h1{margin:0;font:800 24px/1.3 "Plus Jakarta Sans";letter-spacing:-.6px;color:var(--pr)}
+.pill{display:inline-block;background:rgba(49,107,243,.15);color:var(--bl);border-radius:9999px;padding:2px 8px;font:700 12px "Plus Jakarta Sans"}
+.lb{font:700 11px "Plus Jakarta Sans";letter-spacing:.88px;color:var(--mu);text-transform:uppercase}
+.gr{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.c4{grid-column:span 4}.c8{grid-column:span 8}.c7{grid-column:span 7}.c5{grid-column:span 5}
+.bx{background:var(--sf);border-radius:12px;padding:16px}.bx.l{background:color-mix(in srgb,var(--sf) 70%,transparent)}
+.w3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.w3>div{background:var(--card);border-radius:8px;padding:8px}.w3 b{display:block;font-size:14px;word-break:break-all}
+.pr{display:flex;gap:12px;align-items:center;margin-bottom:12px}.pr .av{width:64px;height:64px;border-radius:12px;font-size:20px}
+.rw{display:flex;justify-content:space-between;background:color-mix(in srgb,var(--card) 80%,transparent);border-radius:8px;padding:4px 10px;margin-top:6px}
+.at{display:flex;gap:4px}.at>div{flex:1;background:var(--sf);border-radius:8px;padding:8px;text-align:center}.at small{display:block;font-size:10px;color:var(--mu)}.at b{font:700 20px "Plus Jakarta Sans"}
+.at .h{background:rgba(49,107,243,.1);color:var(--bl)}.at .h small{color:var(--bl)}.at .r b{color:var(--rd)}.at .pd{background:rgba(42,20,180,.1);color:var(--pr)}
+.ln{display:grid;grid-template-columns:6fr 3fr 3fr;gap:8px;padding:6px 8px;border-radius:6px;font-size:14px}
+.ln span:nth-child(n+2){text-align:right}.ln span:nth-child(2){color:var(--mu);font-weight:600}.ln span:nth-child(3){font-weight:700}
+.ln.d{grid-template-columns:7fr 5fr}.ln.d span:nth-child(2){color:var(--tx);font-weight:700}.ln.z{opacity:.6}
+.th{background:rgba(226,231,255,.5);border-radius:6px}
+.tot{display:flex;justify-content:space-between;align-items:center;border-radius:12px;padding:12px;margin-top:10px;background:rgba(0,81,213,.1)}
+.tot b{font:800 24px "Plus Jakarta Sans";color:var(--bl)}.tot.r{background:var(--rb)}.tot.r b,.tot.r .lb{color:var(--rd)}
+.net{border-radius:16px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(166deg,var(--sf),var(--card) 50%,var(--sf));box-shadow:0 4px 6px -1px rgba(0,0,0,.1);overflow:hidden}
+.nm{background:var(--card);border-radius:12px;padding:15px 24px;text-align:right}.nm b{display:block;font:800 48px/1.1 "Plus Jakarta Sans";letter-spacing:-1.2px;color:var(--pr)}
+.ft{display:grid;grid-template-columns:7fr 5fr;gap:16px;padding-top:32px;align-items:end}
+.sg{background:color-mix(in srgb,var(--sf) 70%,transparent);border-radius:12px;padding:12px;text-align:center;justify-self:end}
+@media (max-width:900px){aside{transform:translateX(-100%)}aside.open{transform:none}header{left:0;padding-left:12px;padding-right:12px}main{margin-left:0;padding:104px 12px 32px}#bg{display:block}header .q,.hm{display:none}.led{padding:20px}.c4,.c8,.c7,.c5{grid-column:span 12}.ft{grid-template-columns:1fr}.at{flex-wrap:wrap}.at>div{flex:1 0 22%}.w3{grid-template-columns:1fr}.nm b{font-size:34px}}
+@media print{aside,header,.bar,.np{display:none!important}main{margin:0;padding:0}.led{box-shadow:none;max-width:none;animation:none}:root{padding:0}}
+#toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;transform:translateY(10px);transition:.25s;z-index:50;pointer-events:none}#toast.on{opacity:1;transform:none}
+
+#login{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;background:var(--bg)}
+#login.show{display:flex}
+.login-card{width:min(420px,100%);background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:32px;box-shadow:var(--sh)}
+.login-card h1{font:800 25px 'Plus Jakarta Sans';margin:0 0 6px;color:var(--pr)}
+.login-card p{color:var(--mu);margin:0 0 22px}
+.login-card label{display:block;font-weight:600;margin:14px 0 6px}
+.login-card input{width:100%;padding:12px}
+.login-card button{width:100%;justify-content:center;margin-top:20px;padding:12px}
+.login-error{color:var(--rd);font-weight:600;margin-top:12px;min-height:20px}
+</style></head><body>
+<div id="login" class="show"><div class="login-card">
+  <div class="lg" style="padding:0;border:0;height:auto;margin-bottom:22px"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></i><div><b>Emporis Payroll</b><small>PAYROLL MANAGEMENT</small></div></div>
+  <h1 id="authTitle">Create your account</h1><p id="authSubtitle">First-time users must create an account with their Emporis ERP work email.</p>
+  <form id="authForm">
+    <div id="authNameWrap"><label for="authName">Full name</label><input id="authName" autocomplete="name" placeholder="Enter your name"></div>
+    <label for="authEmail">Work email</label><input id="authEmail" type="email" autocomplete="username" placeholder="name@emporiserp.com" required>
+    <label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required>
+    <div id="authConfirmWrap"><label for="authConfirm">Confirm password</label><input id="authConfirm" type="password" autocomplete="new-password" placeholder="Re-enter password"></div>
+    <div id="loginError" class="login-error" role="alert"></div><button class="b p" id="authSubmit" type="submit">Create account</button>
+  </form>
+  <p style="font-size:12px;margin:16px 0 0;text-align:center"><span id="authSwitchText">Already have an account?</span> <button type="button" id="authSwitch" class="ib" style="color:var(--bl);font-weight:700">Sign in</button></p>
+  <p style="font-size:11px;margin:12px 0 0">Access is limited to @emporiserp.com email addresses.</p>
+</div></div><aside id="sb"></aside><header id="hd"></header><main id="v"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const K='emporis_payroll_v1';
+let D={emps:[],sal:[],att:[],bank:[],runs:{},set:{}};
+try{const s=localStorage.getItem(K);if(s)D=Object.assign(D,JSON.parse(s))}catch(e){}
+const SET0={name:'EMPORIS ACADEMY PVT. LTD.',cin:'U80904TN2019PTC128',addr:'No. 42, Velachery Main Road, Puzhuthivakkam, Chennai – 600091, Tamil Nadu, India',gstin:'33AAACE1234F1ZQ',tan:'CHNE09281C',email:'finance@emporisacademy.edu.in',sign:'Chennai Corporate Office',user:'Priya Sundaram',role:'Head of Finance & HR',epfRate:'12',epfCap:'25000',esiLimit:'21000',esiRate:'0.75',clYear:'12',plYear:'0',lyStart:'4',gsUrl:'',gsKey:''};
+D.set=Object.assign({},SET0,D.set);
+D.attm=D.attm||{};
+Object.entries(D.runs).forEach(([m,run])=>{D.attm[m]=D.attm[m]||{};run.forEach(r=>{if(!D.attm[m][r.no])D.attm[m][r.no]=Object.assign({},r.att)})});
+if(!D.bank.length)D.bank.push({no:'UBI',bank:'Union Bank of India',branch:'',ifsc:''});
+let noPush=false,gt;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}if(!noPush)gsQueue()};
+const toast=t=>{let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';document.body.appendChild(el)}el.textContent=t;el.className='on';clearTimeout(toast.t);toast.t=setTimeout(()=>el.className='',3500)};
+const gsOn=()=>D.set.gsUrl&&D.set.gsKey;
+function gsQueue(){if(!gsOn())return;clearTimeout(gt);gt=setTimeout(gsPushAll,1000)}
+async function gsPost(sheet,rows){const r=await fetch(D.set.gsUrl,{method:'POST',body:JSON.stringify({key:D.set.gsKey,sheet,rows})});const j=await r.json();if(!j.ok)throw new Error(j.error)}
+async function gsPushAll(){try{for(const k of ['emps','sal','bank'])await gsPost(k,D[k]);toast('Saved to Google Sheet ✔')}catch(e){toast('Sheet sync error: '+e.message)}}
+async function gsPull(){if(!gsOn())return;try{const r=await fetch(D.set.gsUrl+'?key='+encodeURIComponent(D.set.gsKey)),j=await r.json();if(!j.ok)throw new Error(j.error);const d=j.data,rn=['emps','sal','bank'].reduce((s,k)=>s+(d[k]||[]).length,0);if(!rn&&D.emps.length){await gsPushAll();return}if(rn){noPush=true;['emps','sal','bank'].forEach(k=>D[k]=d[k]||[]);if(!D.bank.length)D.bank.push({no:'UBI',bank:'Union Bank of India',branch:'',ifsc:''});save();noPush=false;toast('Loaded from Google Sheet ✔');render()}}catch(e){noPush=false;toast('Sheet load error: '+e.message)}}
+const COMP=[['basic','Basic Salary'],['hra','House Rent Allowance (HRA)'],['tpt','Transport Allowance'],['med','Medical Allowance'],['hlta','Higher Learning / Research Allowance (HLTA)'],['lunch','Lunch Allowance'],['bonus','Academic Engagement Bonus'],['cons','Consolidated Pay (Cons.pay)']];
+const DED=[['tds','TDS on salary'],['adv','Salary advance/loan'],['epf','EPF'],['esi','ESI'],['other','Other dedn'],['lrec','Lunch recovery'],['pt','Prof. tax']];
+const ATT=[['dp','DP'],['whfh','WH & FH'],['nh','NH'],['cl','CL'],['pl','PL'],['coff','C.off'],['lop','LOP'],['total','Total days']];
+const N=v=>Number(v)||0,E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const F=v=>N(v).toLocaleString('en-IN'),M=v=>'₹ '+N(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const up=(a,o)=>{const i=a.findIndex(x=>String(x.no)==String(o.no));i<0?a.push(o):a[i]=Object.assign(a[i],o)};
+const get=(a,no)=>a.find(x=>String(x.no)==String(no))||{};
+const $=s=>document.querySelector(s);
+const MN=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+function pm(m){const x=String(m||'').trim().toUpperCase().match(/^([A-Z]+)\s+(\d{4})$/);const i=x?MN.findIndex(n=>n.startsWith(x[1].slice(0,3))):-1;return i<0?null:{m:i,y:+x[2]}}
+const dim=m=>{const p=pm(m);return p?new Date(p.y,p.m+1,0).getDate():30};
+const oth=a=>N(a.dp)+N(a.whfh)+N(a.nh)+N(a.cl)+N(a.pl)+N(a.coff);
+function leaveBal(no,m){const p=pm(m);if(!p)return null;const cl=N(D.set.clYear),pl=N(D.set.plYear),ls=N(D.set.lyStart)||4,sy=p.m+1>=ls?p.y:p.y-1,st=sy*12+ls-1,en=p.y*12+p.m;let c=0,l=0;
+  Object.keys(D.attm).forEach(k=>{const q=pm(k);if(!q)return;const v=q.y*12+q.m;if(v>=st&&v<=en){const a=(D.attm[k]||{})[no]||{};c+=N(a.cl);l+=N(a.pl)}});return {cl:cl-c,pl:pl-l,clT:cl,plT:pl}}
+function attSt(no,m){const a=(D.attm[m]||{})[no];if(!a)return '<span class="er">No data</span>';const t=N(a.total)||dim(m),sm=oth(a)+N(a.lop),b=leaveBal(no,m);
+  const w=b&&((b.clT&&b.cl<0)||(b.plT&&b.pl<0))?' <span class="er">Leave over balance</span>':'';
+  return (Math.abs(sm-t)<.01?'<span class="ok">OK</span>':`<span class="er">Sum ${F(sm)} ≠ ${F(t)}</span>`)+w}
+const lvb=no=>{const b=leaveBal(no,cur);if(!b||(!b.clT&&!b.plT))return '';const f=(l,t,x)=>t?`<span class="pill" style="${x<0?'background:var(--rb);color:var(--rd)':''}">${l} balance ${F(x)} of ${F(t)}</span> `:'';return `<div style="margin-top:8px">${f('CL',b.clT,b.cl)}${f('PL',b.plT,b.pl)}<span class="mu" style="font-size:11px">(leave-year balance after this month)</span></div>`};
+let am='';
+function attv(){
+  const months=[...new Set([...Object.keys(D.runs),...Object.keys(D.attm)])];
+  if(!am)am=cur||months[months.length-1]||'';
+  const rec=D.attm[am]||{};
+  const rows=D.emps.map((e,i)=>{const a=rec[e.no]||{};return `<tr><td>${E(e.no)}</td><td>${E(e.name)}</td>${ATT.map(([k])=>`<td><input class="n" data-am="${E(e.no)}" data-k="${k}" value="${a[k]??''}"></td>`).join('')}<td id="st${i}">${attSt(e.no,am)}</td></tr>`}).join('');
+  return `<div class="pnl"><div class="bar"><div><b class="pj">Attendance and Leave Master</b><span class="mu">per month · ${pm(am)?dim(am)+' days in '+E(am):'enter a month like NOVEMBER 2026'}</span></div><div><input id="amon" list="aml" placeholder="NOVEMBER 2026" value="${E(am)}"><datalist id="aml">${months.map(m=>`<option value="${E(m)}">`).join('')}</datalist><button class="b s" id="autoatt">Auto total &amp; LOP</button></div></div><div class="sc"><table class="tb"><tr><th>Emp.No.</th><th>Name</th>${ATT.map(a=>`<th>${a[1]}</th>`).join('')}<th>Check</th></tr>${rows}</table></div><p class="mu">DP + WH&amp;FH + NH + CL + PL + C.off + LOP must equal total days. "Auto total &amp; LOP" sets total = days in the month and LOP = the remaining days, for employees who have attendance entered. Generate Payroll uses the attendance of the month you generate.</p></div>`;
+}
+let tab='dashboard',cur='',pi=0,msg='';
+let loggedInUser=null, skippedEmployees=[],authMode='signup';
+const AUTH_KEY='emporis_payroll_accounts_v1',LK='emporis_payroll_lock';
+const lk=()=>{try{return JSON.parse(localStorage.getItem(LK)||'{}')}catch(e){return{}}};
+const isAdmin=()=>{const a=getAccounts(),me=a.find(x=>x.email===loggedInUser?.email);return !!me&&(me.role==='admin'||(!me.role&&a[0]===me))};
+let lastAct=Date.now();['click','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now()},true));
+setInterval(()=>{if(loggedInUser&&Date.now()-lastAct>15*60000){sessionStorage.removeItem('emporis_payroll_user_v2');loggedInUser=null;showLogin();$('#loginError').textContent='Signed out due to 15 minutes of inactivity.'}},30000);
+function usersPanel(){const a=getAccounts();if(!isAdmin())return '';return `<div class="pnl"><b class="pj">User accounts</b><p class="mu">Sign-up is closed. Only the administrator can create or remove users.</p><div class="sc"><table class="tb"><tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr>${a.map((u,i)=>`<tr><td>${E(u.name)}</td><td>${E(u.email)}</td><td>${u.role||(i?'user':'admin')}</td><td>${u.email===loggedInUser.email?'':`<button class="x" data-rmuser="${E(u.email)}">Remove</button>`}</td></tr>`).join('')}</table></div><div class="bar" style="margin:12px 0 0;justify-content:flex-start"><input id="nuName" placeholder="Full name"><input id="nuEmail" placeholder="name@emporiserp.com"><input id="nuPass" type="password" placeholder="Temp password (8+ chars)"><button class="b p" id="adduser">Add user</button></div></div>`}
+async function addUser(){
+  if(!isAdmin())return;
+  const name=$('#nuName').value.trim(),email=$('#nuEmail').value.trim().toLowerCase(),pw=$('#nuPass').value,a=getAccounts();
+  if(!name||!/^[^\s@]+@emporiserp\.com$/.test(email)){toast('Enter a name and an @emporiserp.com email.');return}
+  if(pw.length<8){toast('Password must be at least 8 characters.');return}
+  if(a.some(x=>x.email===email)){toast('This user already exists.');return}
+  try{const c=await passwordHash(pw);a.push({name,email,salt:c.salt,hash:c.hash,role:'user'});putAccounts(a);msg='User '+email+' added.';render()}catch(e){toast(e.message)}
+}
+const getAccounts=()=>{try{return JSON.parse(localStorage.getItem(AUTH_KEY)||'[]')}catch(e){return []}};
+const putAccounts=a=>localStorage.setItem(AUTH_KEY,JSON.stringify(a));
+try{loggedInUser=JSON.parse(sessionStorage.getItem('emporis_payroll_user_v2')||'null')}catch(e){}
+const IC={dash:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',up:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',tbl:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',doc:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/>',usr:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',bank:'<path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 21h18"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',prt:'<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>',dl:'<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',moon:'<path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/>',cap:'<path d="M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',srch:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>'};
+const ic=(n,s=16)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const NAV=[['dashboard','Dashboard','dash'],['import','Import Excel','up'],['register','Payroll Register','tbl'],['payslips','Payslips','doc']];
+const MAS=[['employee','Employee Master','usr'],['salary','Salary Master','tbl'],['bank','Bank Master','bank']];
+const NV2=[['attendance','Attendance & Leave','cal'],['company','Settings','gear']];
+const LBL={};[...NAV,...MAS,...NV2].forEach(x=>LBL[x[0]]=x[1]);
+function words(n){n=Math.max(0,Math.round(n));if(!n)return'Zero';const a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];const t=x=>x<20?a[x]:b[x/10|0]+(x%10?'-'+a[x%10]:'');const h=x=>(x>99?a[x/100|0]+' Hundred'+(x%100?' and ':''):'')+(x%100?t(x%100):'');const o=[];[[1e7,'Crore'],[1e5,'Lakh'],[1e3,'Thousand']].forEach(([d,l])=>{if(n>=d){o.push(t(n/d|0)+' '+l);n%=d}});if(n)o.push(h(n));return o.join(' ')}
+const ini=s=>String(s||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+
+function calc(no,m){
+  const s=get(D.sal,no),a=m?((D.attm[m]||{})[no]||{}):get(D.att,no),t=N(a.total)||(m?dim(m):0),r=t?Math.max(0,Math.min(1,(t-N(a.lop))/t)):1,act={},ear={};let g=0;
+  COMP.forEach(([k])=>{act[k]=N(s[k]);ear[k]=Math.round(act[k]*r);g+=ear[k]});
+  act.epfsal=N(s.epfsal);act.gross=COMP.reduce((x,[k])=>x+act[k],0);ear.epfsal=Math.round(act.epfsal*r);ear.gross=g;
+  ['tds','adv','esi','other','lrec','pt'].forEach(k=>ear[k]=N(s[k]));const cap=N(D.set.epfCap),base=cap?Math.min(ear.epfsal,cap):ear.epfsal;ear.epf=Math.round(base*N(D.set.epfRate)/100);if(!ear.esi&&g&&g<=N(D.set.esiLimit))ear.esi=Math.ceil(g*N(D.set.esiRate)/100);
+  ear.tded=DED.reduce((x,[k])=>x+ear[k],0);ear.net=g-ear.tded;
+  const at={};ATT.forEach(([k])=>at[k]=N(a[k]));at.total=t;
+  return {no,mode:s.mode||'Actual',att:at,actual:act,earned:ear};
+}
+function generate(){
+  const m=$('#mon').value.trim().toUpperCase();
+  if(!m){msg='Error: Please enter a payroll month (e.g. NOVEMBER 2026)';return render()}
+  if(!D.emps.length){msg='Error: Add employees in Employee Master first';return render()}
+  if(D.runs[m]&&!confirm('Payroll for '+m+' already exists. Overwrite it?'))return;
+  const miss=D.emps.filter(e=>!(D.attm[m]||{})[e.no]).length;
+  if(miss&&!confirm(miss+' employee(s) have NO attendance entered for '+m+'. They will be paid the full month (no LOP). Continue? Click Cancel to enter attendance first.')){am=m;tab='attendance';return render()}
+  D.runs[m]=D.emps.map(e=>calc(e.no,m));cur=m;pi=0;save();msg='Generated '+D.runs[m].length+' employees for '+m;tab='register';render();
+}
+function importXlsx(file){
+  const rd=new FileReader();
+  rd.onload=ev=>{
+    try{
+      const wb=XLSX.read(ev.target.result,{type:'array'}),rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});
+      let month='';
+      for(let i=0;i<Math.min(8,rows.length);i++){const m=rows[i].join(' ').match(/MONTH OF\s+([A-Za-z]+\s*\d{4})/i);if(m){month=m[1].toUpperCase();break}}
+      if(!month)month=(prompt('Payroll month not found in the sheet. Enter month (e.g. NOVEMBER 2026):')||'').trim().toUpperCase();if(!month)throw new Error('Payroll month is required.');
+      const out=[],skipped=[],seen=new Set();
+      for(let i=0;i<rows.length;i++){
+        const r=rows[i];if(r[0]===''||isNaN(r[0])||String(r[1]).trim()==='')continue;
+        const no=String(r[1]).trim(),masterEmployee=get(D.emps,no);
+        if(!masterEmployee.no){skipped.push({no,name:String(r[2]||'').trim()||'Name not provided'});continue}
+        if(seen.has(no))continue;
+        seen.add(no);
+        const at={};ATT.forEach(([k],j)=>at[k]=N(r[5+j]));
+        const act={};COMP.forEach(([k],j)=>act[k]=N(r[14+j]));act.epfsal=N(r[22]);act.gross=N(r[23]);
+        const mode=String(r[13]||'Actual'),r2=rows[i+1]||[],ei=r2.findIndex(x=>String(x).toLowerCase().startsWith('earned'));let ear=null;
+        if(ei>=0){
+          const v=r2.slice(Math.max(ei+1,14)).map(N);ear={};COMP.forEach(([k],j)=>ear[k]=v[j]);ear.epfsal=v[8];ear.gross=v[9];
+          ['tds','adv','epf','esi','other','lrec','pt','tded','net'].forEach((k,j)=>ear[k]=v[10+j]);
+        }
+        const sal={no,mode,epfsal:act.epfsal};COMP.forEach(([k])=>sal[k]=act[k]);
+        if(ear)['tds','adv','esi','other','lrec','pt'].forEach(k=>sal[k]=ear[k]);
+        up(D.sal,sal);up(D.att,Object.assign({no},at));(D.attm[month]=D.attm[month]||{})[no]=Object.assign({},at);
+        out.push({no,mode,att:at,actual:act,earned:ear||calc(no,month).earned});
+      }
+      skippedEmployees=skipped;
+      if(!out.length){
+        msg=skipped.length?'No employees were imported. All employee records were skipped because they are not in Employee Master.':'No valid employee rows were found. Please check the Excel layout.';
+        tab='import';
+      }else{
+        D.runs[month]=out;cur=month;pi=0;save();
+        msg=`Imported ${out.length} employee(s) for ${month}. ${skipped.length} employee(s) skipped.`;
+        tab=skipped.length?'import':'payslips';
+      }
+    }catch(e){msg='Import error: '+e.message}
+    render();
+  };
+  rd.readAsArrayBuffer(file);
+}
+function sidebar(){
+  const b=(x,s)=>`<button class="${tab==x[0]?'on':''} ${s?'sub':''}" data-t="${x[0]}">${ic(x[2],s?14:16)}${x[1]}</button>`;
+  return `<div><div class="lg"><i>${ic('cap',22)}</i><div><b>Emporis Payroll</b><small>${E(D.set.name)}</small></div></div><nav>${NAV.map(x=>b(x)).join('')}<div class="mh">MASTERS</div>${MAS.map(x=>b(x,1)).join('')}${NV2.filter(x=>x[0]!='company'||isAdmin()).map(x=>b(x)).join('')}</nav></div>`;
+}
+function header(){
+  return `<button class="ib" id="bg" data-burger="1">${ic('menu',22)}</button><span class="hm"><b>Payroll</b> <span class="mu">› ${LBL[tab]}</span></span>
+  <div class="q">${ic('srch')}<input id="q" placeholder="Search employee name or Emp.No. (Enter)"></div><div class="sp"></div>
+  <div class="chip">${ic('cal',14)}<select id="msel">${Object.keys(D.runs).map(m=>`<option${m==cur?' selected':''}>${m}</option>`).join('')||'<option>No data</option>'}</select></div>
+  <div class="chip hm">₹ INR</div><button class="ib" data-theme="1" title="Switch light or dark theme">${ic('moon',18)}</button>
+  <div class="av">${ini(loggedInUser?.name||'User')}</div><div class="hm"><b class="pj">${E(loggedInUser?.name||'User')}</b><br><span class="lb">${E(loggedInUser?.email||'')}</span></div><button class="ib" data-logout="1" title="Sign out">Sign out</button>`;
+}
+function dash(){
+  const run=D.runs[cur]||[];
+  if(!run.length)return `<div class="pnl"><h2 class="pj">Welcome to Emporis Payroll</h2><p class="mu">No payroll data is available. Import an Excel file or generate payroll from the masters.</p><button class="b p" data-t="import">Import Excel</button></div>`;
+  const sum=f=>run.reduce((s,r)=>s+N(f(r)),0),g=sum(r=>r.earned.gross),d=sum(r=>r.earned.tded),n=sum(r=>r.earned.net);
+  const K=[['EMPLOYEES',run.length],['TOTAL GROSS',g],['TOTAL DEDUCTIONS',d],['NET PAYABLE',n]];
+  const cs=COMP.map(([k,l])=>[l.replace(/ \(.*/,''),sum(r=>r.earned[k])]).filter(x=>x[1]),tot=cs.reduce((s,x)=>s+x[1],0)||1,cl=['#2a14b4','#0051d5','#316bf3','#6ea0ff','#9aa7ff','#ba1a1a','#e08a00','#188038'];
+  return `<div class="kp">${K.map((k,i)=>`<div class="pnl"><small>${k[0]}</small><b data-cu="${k[1]}" data-pre="${i?'₹ ':''}">0</b></div>`).join('')}</div>
+  <div class="pnl"><b class="pj">Earnings split · ${cur}</b><div class="sb">${cs.map((x,i)=>`<div style="width:${x[1]/tot*100}%;background:${cl[i]}" title="${x[0]}"></div>`).join('')}</div><div class="lgd">${cs.map((x,i)=>`<span><i style="background:${cl[i]}"></i>${x[0]} ${Math.round(x[1]/tot*100)}%</span>`).join('')}</div></div>
+  <div class="pnl"><div class="bar" style="margin:0"><b class="pj">Top net pay</b><button class="b p" data-t="payslips">Open payslips</button></div><table class="tb" style="margin-top:10px"><tr><th>Emp.No.</th><th>Name</th><th></th><th>Net payable</th></tr>${[...run].sort((a,b)=>b.earned.net-a.earned.net).slice(0,5).map(r=>`<tr><td>${E(r.no)}</td><td>${E(get(D.emps,r.no).name)}</td><td></td><td>${M(r.earned.net)}</td></tr>`).join('')}</table></div>`;
+}
+function imp(){
+  return `<div class="pnl"><h2 class="pj" style="margin-top:0">Import Payroll Excel</h2><div class="dz" id="dz"><div style="color:var(--bl)">${ic('up',36)}</div><p><b>Drag and drop</b> your payroll .xlsx file here, or</p><input type="file" id="file" accept=".xlsx,.xls"><p class="mu">Supports an Actual row and an Earned row for each employee. The payroll month is detected automatically.</p><p class="mu">Only employees already listed in Employee Master will be imported.</p></div></div>
+  ${skippedEmployees.length?`<div class="pnl"><div class="bar"><div><b class="pj">Skipped Employees</b><span class="mu">${skippedEmployees.length} employee(s) not found in Employee Master</span></div><button class="b s" id="downloadSkipped">Download skipped list</button></div><div class="sc"><table class="tb"><tr><th>Employee Number</th><th>Employee Name</th><th>Reason</th></tr>${skippedEmployees.map(x=>`<tr><td>${E(x.no)}</td><td>${E(x.name)}</td><td class="er">Not found in Employee Master</td></tr>`).join('')}</table></div></div>`:''}
+  <div class="pnl"><b class="pj">Generate Next Month from Masters</b><p class="mu">Earned = Actual × (Total days − LOP) ÷ Total days; EPF = 12% of EPF salary.</p><div class="bar" style="margin:0;justify-content:flex-start"><input id="mon" placeholder="NOVEMBER 2026"><button class="b p" id="gen">Generate Payroll</button></div></div>`;
+}
+function exportReg(){
+  const run=D.runs[cur]||[];if(!run.length)return;
+  const rows=[['Sl','Emp.No.','Name','Bank A/C','Mode',...ATT.map(a=>a[1]),...COMP.map(c=>c[1]),'EPF Salary','Gross',...DED.map(d=>d[1]),'Total Dedn','Net Payable']];
+  run.forEach((r,i)=>{const e=get(D.emps,r.no),a=r.actual,x=r.earned;
+    rows.push([i+1,r.no,e.name,e.bank,'Actual',...ATT.map(([k])=>r.att[k]),...COMP.map(([k])=>a[k]),a.epfsal,a.gross]);
+    rows.push(['','','','','Earned',...ATT.map(()=>''),...COMP.map(([k])=>x[k]),x.epfsal,x.gross,...DED.map(([k])=>x[k]),x.tded,x.net])});
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),'Payroll');XLSX.writeFile(wb,'Payroll-'+cur.replace(/\s+/g,'-')+'.xlsx');
+}
+function bankAdvice(){
+  const run=D.runs[cur]||[],q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',rows=[['Emp.No.','Name','Bank','Account No.','IFSC','Net Payable','Remarks']];let miss=0;
+  run.forEach(r=>{const e=get(D.emps,r.no),b=get(D.bank,e.bcode),n=N(r.earned.net),rem=!e.bank?'Missing account no.':n<=0?'Net pay is zero or negative':'';if(rem)miss++;rows.push([r.no,e.name,b.bank||e.bcode,e.bank,b.ifsc,n.toFixed(2),rem])});
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='Bank-advice-'+cur.replace(/\s+/g,'-')+'.csv';a.click();URL.revokeObjectURL(a.href);
+  if(miss)toast(miss+' row(s) need attention - see Remarks column');
+}
+function reg(){
+  const run=D.runs[cur];if(!run)return `<div class="pnl">Please import an Excel file first.</div>`;
+  let tn=0,tg=0;
+  const rows=run.map((r,i)=>{const e=get(D.emps,r.no),a=r.actual,x=r.earned;tn+=N(x.net);tg+=N(x.gross);
+    return `<tr><td>${i+1}</td><td>${E(r.no)}</td><td>${E(e.name)}</td><td>${E(r.mode)}</td>${ATT.map(([k])=>`<td>${F(r.att[k])}</td>`).join('')}${COMP.map(([k])=>`<td>${F(a[k])}</td>`).join('')}<td>${F(a.epfsal)}</td><td>${F(a.gross)}</td>${DED.map(()=>'<td></td>').join('')}<td></td><td></td><td rowspan="2"><button class="b s" style="color:var(--rd)" data-delrun="${i}" title="Delete this employee payroll entry">Delete</button></td></tr>
+    <tr class="er2"><td></td><td></td><td></td><td>Earned</td>${ATT.map(()=>'<td></td>').join('')}${COMP.map(([k])=>`<td>${F(x[k])}</td>`).join('')}<td>${F(x.epfsal)}</td><td>${F(x.gross)}</td>${DED.map(([k])=>`<td>${F(x[k])}</td>`).join('')}<td>${F(x.tded)}</td><td class="${N(x.net)<0?'er':''}">${F(x.net)}</td></tr>`}).join('');
+  return `<div class="pnl"><b class="pj">PAY ROLL FOR THE MONTH OF ${cur}</b><div class="sc"><table class="tb"><tr><th>Sl.</th><th>Emp.No.</th><th>Name</th><th>Mode</th>${ATT.map(a=>`<th>${a[1]}</th>`).join('')}${COMP.map(c=>`<th>${c[1].replace(/ \(.*/,'')}</th>`).join('')}<th>EPF Salary</th><th>Gross</th>${DED.map(d=>`<th>${d[1]}</th>`).join('')}<th>Total Dedn.</th><th>Net Payable</th><th>Action</th></tr>${rows}</table></div><div class="bar np" style="margin:12px 0 0"><b>Total Gross ₹${F(tg)} · Total Net Payable ₹${F(tn)}</b><div><button class="b" id="xreg">Export Excel</button><button class="b p" id="xbank">Bank advice (CSV)</button></div></div></div>`;
+}
+function slip(){
+  const run=D.runs[cur];
+  if(!run||!run.length)return `<div class="pnl">Please import an Excel file first.</div>`;
+  if(pi>=run.length)pi=0;if(pi<0)pi=run.length-1;
+  const r=run[pi],e=get(D.emps,r.no),bk=get(D.bank,e.bcode),a=r.actual,x=r.earned,S=D.set,at=r.att,v=z=>E(z||'—');
+  const pct=a.gross?Math.round(x.gross/a.gross*100):100,l4=String(e.bank||'').slice(-4);
+  const DL=[['tds','Tax Deducted at Source (TDS)'],['epf','Employee PF Contribution'],['esi','ESI Contribution'],['lrec','Lunch Subsidy Recovery'],['pt','Professional Tax (TN Slab)'],['adv','Salary Advance / Recovery'],['other','Other Miscellaneous Deductions']];
+  const AT=[['Month Days',at.total],['Present (DP)',at.dp,'h'],['Offs (WH/FH)',at.whfh],['Holiday (NH)',at.nh],['Casual (CL)',at.cl],['Earned (PL)',at.pl],['LOP Days',at.lop,'r'],['Paid Days',N(at.total)-N(at.lop),'pd']];
+  return `<div class="bar np"><div><button class="b s" data-prev="1">‹ Previous</button><select id="esel">${run.map((q,i)=>`<option value="${i}"${i==pi?' selected':''}>${E(q.no)}: ${E(get(D.emps,q.no).name)}${get(D.emps,q.no).desig?' ('+E(get(D.emps,q.no).desig)+')':''}</option>`).join('')}</select><button class="b s" data-next="1">Next ›</button></div>
+  <div><button class="b" id="mail">${ic('mail',14)}Send to Email</button><button class="b" id="prt">${ic('prt',14)}Print</button><button class="b p" id="prt2">${ic('dl',14)}Download PDF</button></div></div>
+  <div class="led"><div class="wm">${ic('cap',350)}</div>
+  <div class="hs"><div><h1>${E(S.name)} <span class="pill">CIN: ${E(S.cin)}</span></h1><div class="mu" style="max-width:520px">${E(S.addr)}</div><div class="lb" style="margin-top:6px">GSTIN: ${E(S.gstin)} • TAN: ${E(S.tan)} • ${E(S.email)}</div></div>
+  <div style="text-align:right"><div class="lb" style="color:var(--bl)">Salary slip for</div><div class="pj" style="font:800 24px 'Plus Jakarta Sans'">${cur}</div><span class="pill" style="background:var(--sf2);color:var(--mu)">Pay Cycle: Monthly (Finalized)</span></div></div>
+  <div class="gr"><div class="bx c4"><div class="pr"><div class="av">${ini(e.name)}</div><div><span class="pill" style="background:rgba(42,20,180,.1);color:var(--pr)">${E(r.no)}</span><div class="pj" style="font:700 20px 'Plus Jakarta Sans'">${E(e.name)}</div><span class="mu">${v(e.desig)}</span></div></div>
+  <div class="rw"><span class="mu">Department</span><b>${v(e.dept)}</b></div><div class="rw"><span class="mu">Date of Joining</span><b>${v(e.doj)}</b></div><div class="rw"><span class="mu">Location</span><b>${v(e.loc)}</b></div></div>
+  <div class="bx l c8"><div class="w3"><div><span class="lb">PAN Number</span><b>${v(e.pan)}</b></div><div><span class="lb">Universal A/c (UAN)</span><b>${v(e.uan)}</b></div><div><span class="lb">PF Member ID</span><b>${v(e.pfno)}</b></div><div><span class="lb">Bank Name</span><b>${v(bk.bank||e.bcode)}</b></div><div><span class="lb">Bank Account No.</span><b>${v(e.bank)}</b></div><div><span class="lb">Bank IFSC Code</span><b style="color:var(--bl)">${v(bk.ifsc)}</b></div></div>
+  <div class="rw" style="background:none"><span class="mu">Branch: ${v(bk.branch)}</span><span class="lb" style="color:var(--bl)">Vendor A/c (AX): ${v(e.vendor)}</span></div></div></div>
+  <div><div class="bar" style="margin-bottom:8px"><b class="pj" style="font-size:20px">Attendance &amp; Leave Summary</b><span class="lb">Standard ${N(at.total)} Days Calendar</span></div><div class="at">${AT.map(q=>`<div class="${q[2]||''}"><small>${q[0]}</small><b>${F(q[1])}</b></div>`).join('')}</div>${lvb(r.no)}</div>
+  <div class="gr" style="gap:24px"><div class="bx c7" style="background:color-mix(in srgb,var(--sf) 50%,transparent)"><div class="bar" style="margin-bottom:8px"><b class="pj" style="font-size:20px"><span style="color:var(--bl)">●</span> Salary Components (Earnings)</b><span class="pill">${pct}% Achieved</span></div>
+  <div class="ln th"><span class="lb">Pay Component</span><span class="lb">Actual (INR)</span><span class="lb" style="color:var(--bl)">Earned (INR)</span></div>
+  ${COMP.map(([k,l])=>`<div class="ln${N(a[k])?'':' z'}"><span>${l}</span><span>${M(a[k])}</span><span>${M(x[k])}</span></div>`).join('')}
+  <div class="tot"><div><span class="lb" style="color:var(--bl)">Gross Earnings</span><br><span class="mu">Actual ${M(a.gross)}</span></div><b>${M(x.gross)}</b></div></div>
+  <div class="bx c5" style="background:color-mix(in srgb,var(--sf) 50%,transparent)"><div class="bar" style="margin-bottom:8px"><b class="pj" style="font-size:20px"><span style="color:var(--rd)">●</span> Itemized Deductions</b><span class="pill" style="background:var(--rb);color:var(--rd)">Mandatory &amp; Voluntary</span></div>
+  <div class="ln d th"><span class="lb">Deduction Description</span><span class="lb" style="color:var(--rd)">Amount (INR)</span></div>
+  ${DL.map(([k,l])=>`<div class="ln d${N(x[k])?'':' z'}"><span>${l}</span><span>${M(x[k])}</span></div>`).join('')}
+  <div class="tot r"><div><span class="lb">Total Deductions</span><br><span class="mu">${DL.filter(q=>N(x[q[0]])).length} Applied Items</span></div><b>${M(x.tded)}</b></div></div></div>
+  <div class="net"><div><span class="pill">Net Disbursal Settlement</span><div class="lb" style="margin:8px 0">Net salary payable (take home)</div><div style="font-weight:600"><span style="color:var(--bl);font-weight:700">Amount in Words:</span> Rupees ${words(x.net)} Only</div></div>
+  <div class="nm"><span class="lb">Bank credit value</span><b>${M(x.net).replace('₹ ','₹')}</b><span style="font-weight:600;font-size:11px;color:var(--bl)">Disbursed to A/C ${l4?'**'+l4:'—'} • ${v(bk.bank||e.bcode)}</span></div></div>
+  <div class="ft"><div><b class="pj">Important Notice</b><div class="mu" style="margin-top:4px">This payslip is a confidential record generated automatically by Emporis Payroll Systems. Discrepancies if any must be brought to the notice of the HR/Finance Desk within 5 working days from issuance.</div></div>
+  <div class="sg"><b class="pj" style="color:var(--pr)">✔ DIGITALLY VERIFIED</b><br><b>Authorized Signatory</b><br><span class="mu" style="font-size:10px">${E(S.name)}</span><br><span style="font:10px monospace" class="mu">${E(S.sign)}</span></div></div></div>`;
+}
+const COLS={emps:[['no','Emp.No.'],['name','Name'],['desig','Designation'],['dept','Department'],['doj','Date of Joining'],['loc','Location'],['vendor','Vendor A/c No.'],['bcode','Bank Code'],['bank','Bank A/C No.'],['pan','PAN'],['uan','UAN'],['pfno','PF Member ID']],
+  sal:[['no','Emp.No.'],['nm','Name'],['mode','Mode'],...COMP.map(c=>[c[0],c[1].replace(/ \(.*/,''),1]),['epfsal','EPF Salary',1],...DED.filter(d=>d[0]!='epf').map(d=>[d[0],d[1],1])],
+  bank:[['no','Bank Code'],['bank','Bank Name'],['branch','Branch'],['ifsc','IFSC']],
+  att:[['no','Emp.No.'],['nm','Name'],...ATT.map(c=>[c[0],c[1],1])]};
+
+const MASTER_IMPORTS={
+  emps:{key:'no',sheet:'Employee Master',fields:['no','name','desig','dept','doj','loc','vendor','bcode','bank','pan','uan','pfno'],aliases:{
+    no:['emp.no','emp no','employee no','employee number','employee id','no'],name:['name','employee name'],desig:['designation','desig'],dept:['department','dept'],doj:['date of joining','doj'],loc:['location','loc'],vendor:['vendor a/c no','vendor account no','vendor','vendor no'],bcode:['bank code','bankcode','bcode'],bank:['bank a/c no','bank account no','account no','bank account'],pan:['pan','pan number'],uan:['uan','uan number'],pfno:['pf member id','pf no','pf number']
+  }},
+  sal:{key:'no',sheet:'Salary Master',fields:['no','mode','basic','hra','tpt','med','hlta','lunch','bonus','cons','epfsal','tds','adv','esi','other','lrec','pt'],aliases:{
+    no:['emp.no','emp no','employee no','employee number','employee id','no'],mode:['mode','salary mode'],basic:['basic','basic salary'],hra:['hra','house rent allowance'],tpt:['tpt','transport allowance'],med:['med','medical allowance'],hlta:['hlta','higher learning / research allowance','higher learning allowance'],lunch:['lunch','lunch allowance'],bonus:['bonus','academic engagement bonus'],cons:['cons','consolidated pay'],epfsal:['epf salary','epfsal'],tds:['tds','tds on salary'],adv:['adv','salary advance','loan'],esi:['esi'],other:['other','other deduction'],lrec:['lrec','lunch recovery'],pt:['pt','professional tax']
+  }},
+  bank:{key:'no',sheet:'Bank Master',fields:['no','bank','branch','ifsc'],aliases:{
+    no:['bank code','bankcode','code','no'],bank:['bank name','bank'],branch:['branch','branch name'],ifsc:['ifsc','ifsc code']
+  }},
+  att:{key:'no',sheet:'Leave Management',fields:['no','nm','dp','whfh','nh','cl','pl','coff','lop','total'],aliases:{
+    no:['emp.no','emp no','employee no','employee number','employee id','no'],nm:['name','employee name','nm'],dp:['dp','present','present days'],whfh:['wh & fh','whfh','weekly off','weekly offs'],nh:['nh','national holiday','holidays'],cl:['cl','casual leave'],pl:['pl','paid leave','earned leave'],coff:['c.off','coff','comp off','compensatory off'],lop:['lop','loss of pay'],total:['total days','total']
+  }}
+};
+function normHead(v){return String(v??'').trim().toLowerCase().replace(/[\s_.\-\/()]+/g,' ').replace(/[^a-z0-9 ]/g,'').trim()}
+function downloadMasterTemplate(id){
+  const cfg=MASTER_IMPORTS[id];if(!cfg)return;
+  const headers=cfg.fields.map(k=>k==='no'?'Emp.No.':k==='nm'?'Name':k==='desig'?'Designation':k==='dept'?'Department':k==='doj'?'Date of Joining':k==='loc'?'Location':k==='vendor'?'Vendor A/c No.':k==='bcode'?'Bank Code':k==='bank'?(id==='bank'?'Bank Name':'Bank A/C No.'):k==='pan'?'PAN':k==='uan'?'UAN':k==='pfno'?'PF Member ID':k==='mode'?'Mode':k==='epfsal'?'EPF Salary':k==='ifsc'?'IFSC':k==='branch'?'Branch':k==='basic'?'Basic':k==='hra'?'HRA':k==='tpt'?'TPT':k==='med'?'Medical':k==='hlta'?'HLTA':k==='lunch'?'Lunch':k==='bonus'?'Bonus':k==='cons'?'Consolidated Pay':k==='tds'?'TDS':k==='adv'?'Advance':k==='esi'?'ESI':k==='other'?'Other Deduction':k==='lrec'?'Lunch Recovery':k==='pt'?'Professional Tax':k==='nm'?'Name':k.toUpperCase());
+  if(id==='att')headers.unshift('Month');
+  const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([headers]);XLSX.utils.book_append_sheet(wb,ws,cfg.sheet);XLSX.writeFile(wb,cfg.sheet.replace(/\s+/g,'-')+'-Template.xlsx');
+}
+function importMasterXlsx(file,id){
+  if(!file)return;const cfg=MASTER_IMPORTS[id];if(!cfg)return;
+  const rd=new FileReader();
+  rd.onload=ev=>{try{
+    const wb=XLSX.read(ev.target.result,{type:'array'}),ws=wb.Sheets[wb.SheetNames[0]];
+    const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
+    if(!rows.length)throw new Error('The selected file is empty.');
+    let headerAt=-1,headers=[];
+    for(let i=0;i<Math.min(rows.length,12);i++){
+      const h=rows[i].map(normHead);
+      const keyAliases=cfg.aliases.no.map(normHead);
+      if(h.some(x=>keyAliases.includes(x))){headerAt=i;headers=h;break}
+    }
+    if(headerAt<0)throw new Error('Header row not found. Please use the downloaded template.');
+    const indexes={};
+    cfg.fields.forEach(k=>{const aliases=cfg.aliases[k].map(normHead);indexes[k]=headers.findIndex(h=>aliases.includes(h))});
+    if(indexes.no<0)throw new Error('Employee Number / Bank Code column is missing.');
+    let month='';
+    if(id==='att'){
+      const mi=headers.findIndex(h=>['month','payroll month','leave month'].includes(h));
+      if(mi>=0){const first=rows.slice(headerAt+1).find(r=>r[mi]!==''&&r[mi]!=null);if(first)month=String(first[mi]).trim().toUpperCase()}
+      if(!month)month=(prompt('Enter leave month (e.g. NOVEMBER 2026):')||'').trim().toUpperCase();
+      if(!pm(month))throw new Error('Enter a valid month, e.g. NOVEMBER 2026.');
+      D.attm[month]=D.attm[month]||{};
+    }
+    let added=0,updated=0,skipped=0,duplicates=0;const seen=new Set();
+    rows.slice(headerAt+1).forEach(row=>{
+      const key=String(row[indexes.no]??'').trim();if(!key)return;
+      if(seen.has(key)){duplicates++;return}seen.add(key);
+      const obj={no:key};
+      cfg.fields.forEach(k=>{if(k==='no'||indexes[k]<0)return;const v=row[indexes[k]];obj[k]=(k==='nm'||k==='mode'||['doj','loc','vendor','bcode','bank','pan','uan','pfno','ifsc','branch','name','desig','dept'].includes(k))?String(v??'').trim():(v===''?'':N(v))});
+      if(id==='emps'){
+        const exists=D.emps.some(x=>String(x.no)===key);up(D.emps,obj);exists?updated++:added++;
+      }else if(id==='bank'){
+        const exists=D.bank.some(x=>String(x.no)===key);up(D.bank,obj);exists?updated++:added++;
+      }else{
+        if(!D.emps.some(x=>String(x.no)===key)){skipped++;return}
+        if(id==='sal'&&obj.nm){delete obj.nm}
+        if(id==='sal'){const exists=D.sal.some(x=>String(x.no)===key);up(D.sal,obj);exists?updated++:added++}
+        if(id==='att'){
+          const rec=D.attm[month],exists=!!rec[key];rec[key]=Object.assign(rec[key]||{},obj);delete rec[key].no;
+          const legacy=get(D.att,key);up(D.att,Object.assign({no:key},obj));exists?updated++:added++;
+        }
+      }
+    });
+    save();msg=`${cfg.sheet} import completed: ${added} added, ${updated} updated${skipped?`, ${skipped} skipped (employee not in Employee Master)`:''}${duplicates?`, ${duplicates} duplicate rows ignored`:''}.`;
+  }catch(err){msg='Import error: '+err.message}
+  render()};
+  rd.readAsArrayBuffer(file);
+}
+function master(id,title,note){
+  const cols=COLS[id],arr=D[id];
+  return `<div class="pnl"><div class="bar" style="margin-bottom:8px"><div><b class="pj">${title}</b><span class="mu">${note}</span></div><div><button class="b s" data-master-template="${id}">Download template</button><button class="b s" data-master-import="${id}">Import Excel</button><input type="file" id="masterFile_${id}" accept=".xlsx,.xls,.csv" style="display:none"><button class="b p" data-add="${id}">+ Add row</button>${id=='sal'||id=='att'?`<button class="b s" data-sync="${id}">Sync from Employee master</button>`:''}</div></div>
+  <p class="mu" style="font-size:12px">Import .xlsx, .xls or .csv. Use the downloaded template headers. Existing records with the same key will be updated; new records will be added.</p>
+  <div class="sc"><table class="tb"><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}<th></th></tr>${arr.map((r,i)=>`<tr>${cols.map(c=>`<td><input data-a="${id}" data-i="${i}" data-k="${c[0]}"${c[2]?' class="n"':''} value="${E(c[0]=='nm'?get(D.emps,r.no).name:r[c[0]])}"></td>`).join('')}<td><button class="x" data-del="${id}" data-i="${i}">✕</button></td></tr>`).join('')}</table></div></div>`;
+}
+function cmp(){
+  const L={name:'Company name',cin:'CIN',addr:'Address',gstin:'GSTIN',tan:'TAN',email:'Finance email',sign:'Office / location label',user:'Logged-in user',role:'User role',epfRate:'EPF employee rate (%)',epfCap:'EPF wage ceiling (₹, 0 = no cap)',esiLimit:'ESI applies if gross up to (₹)',esiRate:'ESI employee rate (%)',clYear:'Casual leave per year (days, 0 = not tracked)',plYear:'Paid/earned leave per year (days, 0 = not tracked)',lyStart:'Leave year starts in month (1-12, 4 = April)',gsUrl:'Google Sheet Web App URL (backend)',gsKey:'Google Sheet secret key'};
+  return `<div class="pnl"><b class="pj">Company &amp; payslip settings</b><p class="mu">Sample values are provided. Update them with your company details.</p><div class="gr">${Object.keys(L).map(k=>`<label class="c4"><span class="lb">${L[k]}</span><br><input style="width:100%" type="${k=='gsKey'?'password':'text'}" data-s="${k}" value="${E(D.set[k])}"></label>`).join('')}</div><div class="bar" style="margin:16px 0 0"><div><button class="b p" data-gs="pull">Load from Google Sheet</button><button class="b s" data-gs="push">Save all masters to Sheet</button></div></div></div>${usersPanel()}`;
+}
+function countUp(){
+  document.querySelectorAll('[data-cu]').forEach(el=>{const to=N(el.dataset.cu),pre=el.dataset.pre||'',t0=performance.now();
+    const f=t=>{const p=Math.min(1,(t-t0)/800),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=pre+v.toLocaleString('en-IN');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+}
+function setAuthMode(mode){
+  if(getAccounts().length)mode='login';authMode=mode;
+  const signup=mode==='signup';
+  $('#authTitle').textContent=signup?'Create your account':'Sign in';
+  $('#authSubtitle').textContent=signup?'First-time setup: create the administrator account with your work email.':'Enter your registered work email and password.';
+  $('#authNameWrap').style.display=signup?'':'none';
+  $('#authConfirmWrap').style.display=signup?'':'none';
+  $('#authName').required=signup;$('#authConfirm').required=signup;
+  $('#authPassword').autocomplete=signup?'new-password':'current-password';
+  $('#authSubmit').textContent=signup?'Create account':'Sign in';
+  $('#authSwitchText').textContent=signup?'Already have an account?':"Don't have an account?";
+  $('#authSwitch').textContent=signup?'Sign in':'Create account';$('#authSwitch').closest('p').style.display='none';
+  $('#loginError').textContent='';
+}
+function showLogin(){
+  $('#login').classList.add('show');$('#sb').style.display='none';$('#hd').style.display='none';$('#v').style.display='none';
+  setAuthMode(getAccounts().length?'login':'signup');
+}
+function hideLogin(){
+  $('#login').classList.remove('show');$('#sb').style.display='';$('#hd').style.display='';$('#v').style.display='';
+}
+const passwordHash=async(password,saltHex)=>{
+  if(!crypto.subtle)throw new Error('Secure password storage requires opening this app through HTTPS or localhost.');
+  const enc=new TextEncoder(),salt=saltHex?Uint8Array.from(saltHex.match(/.{2}/g),x=>parseInt(x,16)):crypto.getRandomValues(new Uint8Array(16));
+  const key=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},key,256);
+  return {salt:Array.from(salt,x=>x.toString(16).padStart(2,'0')).join(''),hash:Array.from(new Uint8Array(bits),x=>x.toString(16).padStart(2,'0')).join('')};
+};
+async function handleAuth(){
+  const email=String($('#authEmail').value||'').trim().toLowerCase(),password=$('#authPassword').value;
+  const err=$('#loginError');err.textContent='';
+  if(!/^[^\s@]+@emporiserp\.com$/.test(email)){err.textContent='Use your @emporiserp.com work email address.';return}
+  if(password.length<8){err.textContent='Password must contain at least 8 characters.';return}
+  const accounts=getAccounts();
+  try{
+    if(authMode==='signup'){
+      const name=$('#authName').value.trim(),confirmPassword=$('#authConfirm').value;
+      if(!name){err.textContent='Enter your full name.';return}
+      if(password!==confirmPassword){err.textContent='Passwords do not match.';return}
+      if(accounts.length){err.textContent='Sign-up is closed. Ask your administrator to create your account.';return}
+      const credentials=await passwordHash(password);
+      accounts.push({name,email,salt:credentials.salt,hash:credentials.hash,role:'admin'});
+      putAccounts(accounts);
+      loggedInUser={name,email};
+    }else{
+      const account=accounts.find(a=>a.email===email);
+      const L=lk(),st=L[email]||{n:0,until:0};
+      if(st.until>Date.now()){err.textContent='Too many failed attempts. Try again in '+Math.ceil((st.until-Date.now())/60000)+' min.';return}
+      const fail=()=>{st.n++;if(st.n>=5){st.n=0;st.until=Date.now()+300000}L[email]=st;localStorage.setItem(LK,JSON.stringify(L));err.textContent='Incorrect email or password.'};
+      if(!account){await passwordHash(password);fail();return}
+      const credentials=await passwordHash(password,account.salt);
+      if(credentials.hash!==account.hash){fail();return}delete L[email];localStorage.setItem(LK,JSON.stringify(L));
+      loggedInUser={name:account.name,email:account.email};
+    }
+    sessionStorage.setItem('emporis_payroll_user_v2',JSON.stringify(loggedInUser));
+    $('#authPassword').value='';$('#authConfirm').value='';
+    hideLogin();render();if(authMode==='signup')toast('Account created successfully.');
+  }catch(e){err.textContent=e.message||'Unable to complete authentication.'}
+}
+function render(){
+  if(tab=='company'&&!isAdmin())tab='dashboard';$('#sb').innerHTML=sidebar();$('#hd').innerHTML=header();$('#sb').classList.remove('open');
+  const P={dashboard:dash,import:imp,register:reg,payslips:slip,employee:()=>master('emps','Employee Master','Employee, statutory and bank code details'),salary:()=>master('sal','Salary Master','Actual components, EPF salary and monthly deductions (EPF calculated automatically at 12%)'),bank:()=>master('bank','Bank Master','Bank code, name, branch and IFSC'),attendance:attv,company:cmp};
+  $('#v').innerHTML=(msg?`<p class="${/^Error/.test(msg)?'er':'ok'}">${msg}</p>`:'')+P[tab]();msg='';countUp();
+  const dz=$('#dz');
+  if(dz){dz.ondragover=e=>{e.preventDefault();dz.classList.add('h')};dz.ondragleave=()=>dz.classList.remove('h');dz.ondrop=e=>{e.preventDefault();if(e.dataTransfer.files[0])importXlsx(e.dataTransfer.files[0])}}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.logout){sessionStorage.removeItem('emporis_payroll_user_v2');loggedInUser=null;showLogin();return}
+  if(d.delrun!==undefined){
+    const index=Number(d.delrun),run=D.runs[cur]||[];
+    if(Number.isInteger(index)&&index>=0&&index<run.length&&confirm(`Delete payroll entry for ${get(D.emps,run[index].no).name||run[index].no} from ${cur}?`)){
+      run.splice(index,1);save();pi=Math.max(0,Math.min(pi,run.length-1));msg='Payroll entry deleted successfully.';render();
+    }
+    return;
+  }
+  if(b.id=='downloadSkipped'){
+    const csv=['Employee Number,Employee Name,Reason',...skippedEmployees.map(x=>[x.no,x.name,'Not found in Employee Master'].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))].join('\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='skipped-employees.csv';a.click();URL.revokeObjectURL(a.href);return;
+  }
+  if(d.t){tab=d.t;return render()}
+  if(d.gs){if(!gsOn()){toast('Please enter the Google Sheet URL and secret key in Settings.');return}return d.gs=='pull'?gsPull():gsPushAll()}
+  if(d.burger)return $('#sb').classList.toggle('open');
+  if(d.theme){const r=document.documentElement,dk=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dk?'light':'dark';return}
+  if(d.masterImport){const f=$('#masterFile_'+d.masterImport);if(f)f.click();return}
+   if(d.masterTemplate){downloadMasterTemplate(d.masterTemplate);return}
+   if(d.add){D[d.add].push({no:''});save();return render()}
+  if(d.del){
+    const index=Number(d.i);
+    if(d.del==='emps'){
+      const employee=D.emps[index];
+      if(!employee){return}
+      const empNo=String(employee.no);
+      const employeeName=employee.name||empNo;
+      const payrollMonths=Object.keys(D.runs||{});
+      const payrollCount=payrollMonths.reduce((total,month)=>total+(D.runs[month]||[]).filter(row=>String(row.no)===empNo).length,0);
+      if(!confirm(`Delete ${employeeName} (${empNo}) from Employee Master, Salary Master, Attendance and Leave Master, and all payroll registers? This cannot be undone.`))return;
+      D.emps=D.emps.filter(row=>String(row.no)!==empNo);
+      D.sal=D.sal.filter(row=>String(row.no)!==empNo);
+      D.att=D.att.filter(row=>String(row.no)!==empNo);
+      payrollMonths.forEach(month=>{D.runs[month]=(D.runs[month]||[]).filter(row=>String(row.no)!==empNo)});
+      save();
+      if(D.runs[cur])pi=Math.max(0,Math.min(pi,D.runs[cur].length-1));
+      msg=`${employeeName} (${empNo}) and related salary, leave, and payroll records deleted. ${payrollCount} payroll register row(s) removed.`;
+      return render();
+    }
+    D[d.del].splice(index,1);save();return render();
+  }
+  if(d.sync){D.emps.forEach(x=>{if(!D[d.sync].some(r=>r.no==x.no))D[d.sync].push({no:x.no})});save();return render()}
+  if(d.prev){pi--;return render()}if(d.next){pi++;return render()}
+  if(b.id=='autoatt'){if(!pm(am)){toast('Enter the month first, e.g. NOVEMBER 2026.');return}const dm=dim(am),rec=(D.attm[am]=D.attm[am]||{});let n=0;D.emps.forEach(e=>{const a=rec[e.no];if(!a||!oth(a))return;a.total=dm;a.lop=Math.max(0,dm-oth(a));n++});save();toast('Updated '+n+' employee(s): total = '+dm+' days, LOP = remaining days.');return render()}
+  if(b.id=='adduser')return addUser();
+  if(d.rmuser){if(d.rmuser===loggedInUser.email){toast('You cannot remove your own account.');return}if(confirm('Remove user '+d.rmuser+'?')){putAccounts(getAccounts().filter(x=>x.email!==d.rmuser));msg='User removed.';render()}return}
+  if(b.id=='xreg')return exportReg();
+  if(b.id=='xbank')return bankAdvice();
+  if(b.id=='gen')return generate();
+  if(b.id=='prt'||b.id=='prt2')return window.print();
+  if(b.id=='mail'){const r=(D.runs[cur]||[])[pi];if(r){const n=get(D.emps,r.no).name;location.href='mailto:?subject='+encodeURIComponent('Salary slip '+cur+' - '+n)+'&body='+encodeURIComponent('Net salary payable: '+M(r.earned.net))}}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id=='file'&&t.files[0])return importXlsx(t.files[0]);
+   if(t.id.startsWith('masterFile_')&&t.files[0]){const id=t.id.replace('masterFile_','');importMasterXlsx(t.files[0],id);t.value='';return}
+  if(t.id=='msel'){cur=t.value;pi=0;return render()}
+  if(t.id=='esel'){pi=+t.value;return render()}
+  if(t.id=='q'){const q=t.value.trim().toLowerCase(),run=D.runs[cur]||[],i=run.findIndex(r=>String(r.no).toLowerCase().includes(q)||String(get(D.emps,r.no).name).toLowerCase().includes(q));if(q&&i>=0){pi=i;tab='payslips';render()}else if(q){msg='Error: Employee not found';render()}return}
+  if(t.id=='amon'){am=t.value.trim().toUpperCase();return render()}
+  if(t.dataset.am!==undefined){if(!pm(am)){toast('Enter the month first, e.g. NOVEMBER 2026.');t.value='';return}const rec=(D.attm[am]=D.attm[am]||{}),no=t.dataset.am;rec[no]=rec[no]||{};rec[no][t.dataset.k]=t.value===''?'':N(t.value);save();const i=D.emps.findIndex(e=>String(e.no)==no),c=document.getElementById('st'+i);if(c)c.innerHTML=attSt(no,am);return}
+  if(t.dataset.s){D.set[t.dataset.s]=t.value;save();return}
+  if(t.dataset.a){const r=D[t.dataset.a][+t.dataset.i],k=t.dataset.k;
+    if(t.dataset.a=='emps'&&k=='no'){const nv=t.value.trim(),old=String(r.no);
+      if(!nv||D.emps.some((x,j)=>j!=+t.dataset.i&&String(x.no)==nv)){toast('Employee No. is empty or already exists.');t.value=old;return}
+      ['sal','att'].forEach(n=>D[n].forEach(x=>{if(String(x.no)==old)x.no=nv}));Object.values(D.runs).forEach(run=>run.forEach(x=>{if(String(x.no)==old)x.no=nv}));Object.values(D.attm).forEach(q=>{if(q[old]){q[nv]=q[old];delete q[old]}});r.no=nv;save();return}
+    if(k=='nm'){const em=get(D.emps,r.no);if(em.no!==undefined)em.name=t.value}else r[k]=t.classList.contains('n')?N(t.value):t.value;save()}
+});
+$('#authForm').addEventListener('submit',e=>{e.preventDefault();handleAuth()});
+$('#authSwitch').addEventListener('click',()=>setAuthMode(authMode==='signup'?'login':'signup'));
+cur=Object.keys(D.runs).pop()||'';
+if(loggedInUser&&/^[^\s@]+@emporiserp\.com$/.test(loggedInUser.email||'')){hideLogin();render();gsPull()}else{loggedInUser=null;showLogin()}
+</script></body></html>
